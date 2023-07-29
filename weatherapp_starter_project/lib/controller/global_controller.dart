@@ -1,0 +1,28 @@
+import 'package:geolocator/geolocator.dart';
+import 'package:get/get.dart';
+import 'package:get/state_manager.dart';
+
+class GlobalController extends GetxController{
+  // create various variables
+  final RxBool _isLoading = true.obs;
+  final RxDouble _lattitude = 0.0.obs;
+  final RxDouble _longitude = 0.0.obs;
+
+  // instance for them to be called
+  RxBool checkLoading() => _isLoading;
+  RxDouble getLattitude() => _lattitude;
+  RxDouble getLongitude() => _longitude;
+
+  @override
+  void onInit() {
+    if(_isLoading.isTrue){
+    getLocation();
+    }
+    super.onInit();
+  }
+
+  getLocation() async {
+    Geolocator.isLocationServiceEnabled()
+
+}
+}
