@@ -23,8 +23,8 @@ class GlobalController extends GetxController{
   }
 
   getLocation() async {
-    bool isServiceEnabled;
-    LocationPermission  locationPermission;
+    bool is
+    Geolocator.isLocationServiceEnabled();
 
     isServiceEnabled = await Geolocator.isLocationServiceEnabled();
 
