@@ -1,0 +1,4 @@
+#Sat Jul 29 19:57:28 CEST 2023
+base.0=C\:\\Users\\wilso\\StudioProjects\\group-1009558\\weatherapp_starter_project\\build\\app\\intermediates\\dex\\debug\\mergeDexDebug\\classes.dex
+path.0=classes.dex
+renamed.0=classes.dex
