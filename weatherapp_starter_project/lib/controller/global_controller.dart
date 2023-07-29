@@ -1,3 +1,4 @@
+import 'package:geocoding/geocoding.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
@@ -22,7 +23,38 @@ class GlobalController extends GetxController{
   }
 
   getLocation() async {
-    Geolocator.isLocationServiceEnabled()
+    bool isServiceEnabled;
+    LocationPermission  locationPermission;
 
-}
+    isServiceEnabled = await Geolocator.isLocationServiceEnabled();
+
+    // return if service is not enabed
+    if(!isServiceEnabled){
+      return Future.error("Location not enabled");
+    }
+
+    // status of permission request
+    locationPermission = await Geolocator.checkPermission();
+
+    if(locationPermission == LocationPermission.deniedForever){
+      return Future.error("Location permission are denied forever");
+    }
+    else if(locationPermission == LocationPermission.denied){
+      // request permission 
+      locationPermission = await Geolocator.requestPermission();
+      if(locationPermission == LocationPermission.denied){
+        return Future.error("Location permission is denied");
+      }   
+    }
+
+    // getting the current possition 
+    return await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high)
+    .then((value){
+      // update out lat an long
+      _lattitude.value = value.lattitude;
+      _longitude.value = value.longitude;
+      _isLoading.value = false;
+    });
+
+  }
 }
