@@ -6,8 +6,10 @@ class WeatherTitleWidget extends StatelessWidget{
   String? title;
   double? titleFontSize;
   String? subTitle;
+
   WeatherTitleWidget(
     {super.key, this.context, this.title, this.titleFontSize, this.subTitle});
+
   @override
   Widget build(BuildContext context){
     return Column(
@@ -19,7 +21,14 @@ class WeatherTitleWidget extends StatelessWidget{
               fontSize: titleFontSize,
               fontWeight: FontWeight.bold,
               color: Colors.white )),
-
+        ),
+        SizedBox(height: MediaQuery.of(context).size.height/100,),
+        Center(
+            child: Text(
+            subTitle ?? '',
+            style: const TextStyle(
+              fontSize: 14.0,
+              color: Colors.white )),
         )
       ],
     );
