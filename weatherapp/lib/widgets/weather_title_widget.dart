@@ -1,0 +1,27 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+
+class WeatherTitleWidget extends StatelessWidget{
+  BuildContext? context;
+  String? title;
+  double? titleFontSize;
+  String? subTitle;
+  WeatherTitleWidget(
+    {super.key, this.context, this.title, this.titleFontSize, this.subTitle});
+  @override
+  Widget build(BuildContext context){
+    return Column(
+      children: [
+        Center(
+          child: Text(
+            title ?? '',
+            style: TextStyle(
+              fontSize: titleFontSize,
+              fontWeight: FontWeight.bold,
+              color: Colors.white )),
+
+        )
+      ],
+    );
+  }
+}
