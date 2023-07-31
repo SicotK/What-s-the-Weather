@@ -54,6 +54,7 @@ class GlobalController extends GetxController{
       _lattitude.value = value.lattitude;
       _longitude.value = value.longitude;
       _isLoading.value = false;
+      
     });
 
   }
