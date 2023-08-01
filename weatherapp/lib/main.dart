@@ -8,8 +8,11 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:weatherapp/const/const.dart';
+import 'package:weatherapp/models/forecast_result.dart';
+import 'package:weatherapp/models/weather_result.dart';
 import 'package:weatherapp/network/open_weather_map_client.dart';
 import 'package:weatherapp/state/state.dart';
+import 'package:weatherapp/utils/utils.dart';
 import 'package:weatherapp/widgets/fore_cast_tile_widget.dart';
 import 'package:weatherapp/widgets/info_widget.dart';
 import 'package:weatherapp/widgets/weather_title_widget.dart';
@@ -110,6 +113,7 @@ class _MyHomePageState extends State<MyHomePage> {
           }
           else
           {
+            var data = snapshot.data as weatherResults;
             return Column(
               mainAxisAlignment:  MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -118,13 +122,14 @@ class _MyHomePageState extends State<MyHomePage> {
                   height: MediaQuery.of(context).size.height/20,),
                 WeatherTitleWidget(
                   context:context,
-                  title:'New York',
+                  title: (data.name!= null && data.name!.isNotEmpty) ?
+                  data.name : '${data.coord!.lat}/${data.coord!.lon}',
                   titleFontSize: 30.0,
-                  subTitle:DateFormat('dd-MMM-yyyy').format(DateTime.now(),)
-                ),
+                  subTitle:DateFormat('dd-MMM-yyyy')
+                      .format(DateTime.fromMicrosecondsSinceEpoch((data.dt ?? 0)*1000))),
                 Center(child:
                   CachedNetworkImage(
-                    imageUrl : 'https://openweathermap.org/img/wn/11d@4x.png',
+                    imageUrl : buildIcon(data.weather![0]!.icon ?? ''),
                     height: 200,
                     width: 200,
                     fit: BoxFit.fill,
@@ -134,10 +139,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 WeatherTitleWidget(
                   context:context,
-                  title:'28°C',
+                  title:'${data.main!.temp}°C',
                   titleFontSize: 60.0,
-                  subTitle:'Light Rain'
-                ),
+                  subTitle:'${data.weather![0]!.description}',),
                 const SizedBox(height: 30,),
                 Row(
                   mainAxisAlignment:  MainAxisAlignment.spaceBetween,
@@ -145,34 +149,50 @@ class _MyHomePageState extends State<MyHomePage> {
                     SizedBox(width: MediaQuery.of(context).size.width/8,),
                     InfoWidget(
                       icon: FontAwesomeIcons.wind,
-                      text:'10'
+                      text:'${data.wind!.speed}'
                     ),
                     InfoWidget(
                       icon: FontAwesomeIcons.cloud,
-                      text:'10'
+                      text:'${data.clouds!.all}'
                     ),
                     InfoWidget(
                       icon: FontAwesomeIcons.snowflake,
-                      text:'10'
+                      text: data.snow != null ? '${data.snow!.d1h}' : '0',
                     ),
                     SizedBox(width: MediaQuery.of(context).size.width/8,),
 
                   ],
                 ),
                 const SizedBox(height: 30,),
-                Expanded(child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                    ForeCastTileWidget(temp: '28°C', time: '15:00'),
-                  ],
+                Expanded(child: FutureBuilder(
+                  future: OpenWeatherMapClient().getForecast(controller.locationData.value),
+                  builder: (context, snapshot){
+
+                    if(snapshot.connectionState == 
+                        ConnectionState.waiting){
+                          return const Center(child: CircularProgressIndicator(color: Colors.white),);}
+                    else if(snapshot.hasError){
+                      return Center(child: Text(snapshot.error.toString(), style: const TextStyle(color: Colors.white),),);}
+                    else if(!snapshot.hasData){
+                      return const Center(child: Text('No Data', style: TextStyle(color: Colors.white),),);}
+                    else{
+                      var data = snapshot.data as ForecastResult;
+                    return ListView.builder(
+                      itemCount: data.list!.length ?? 0,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder: (context, index){
+                        var item = data.list![index];
+                        return  ForeCastTileWidget(
+                          imageUrl: buildIcon(item!.weather![0]!.icon?? '', isBigSize: false),
+                          temp: '${item.main!.temp}°C', 
+                          time: DateFormat('HH:mm').format(
+                            DateTime.fromMillisecondsSinceEpoch(
+                              (item.dt?? 0)*
+                              1000)));
+                      },
+                    );
+                  }
+                  },
                 ))
               ]
             );
@@ -180,6 +200,13 @@ class _MyHomePageState extends State<MyHomePage> {
         }) :
         const Center(child: Text('Waiting...', style: TextStyle(color: Colors.white)),),
       ))
+    ),
+    floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+    floatingActionButton: FloatingActionButton(
+      onPressed: ()async {
+        controller.locationData.value = await location.getLocation();
+      },
+      child: const Icon(Icons.refresh),
     ),
   );
 }

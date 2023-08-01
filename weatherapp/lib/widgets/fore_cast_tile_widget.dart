@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 
 class ForeCastTileWidget extends StatelessWidget{
   String? temp;
+  String? imageUrl;
   String? time;
 
-  ForeCastTileWidget({super.key, required this.temp, required this.time});
+  ForeCastTileWidget({super.key, required this.temp, required this.time, required this.imageUrl});
 
   @override
   Widget build(BuildContext context){
@@ -24,7 +25,7 @@ class ForeCastTileWidget extends StatelessWidget{
                   style: const TextStyle(color: Colors.white),
                 ),
                 CachedNetworkImage( 
-                  imageUrl : 'https://openweathermap.org/img/wn/11d.png',
+                  imageUrl : imageUrl?? '',
                   height: 50,
                   width: 50,
                   fit: BoxFit.fill,
