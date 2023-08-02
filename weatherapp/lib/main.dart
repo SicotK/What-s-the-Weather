@@ -126,7 +126,7 @@ class _MyHomePageState extends State<MyHomePage> {
                   data.name : '${data.coord!.lat}/${data.coord!.lon}',
                   titleFontSize: 30.0,
                   subTitle:DateFormat('dd-MMM-yyyy')
-                      .format(DateTime.fromMicrosecondsSinceEpoch((data.dt ?? 0)*1000))),
+                      .format(DateTime.now())),
                 Center(child:
                   CachedNetworkImage(
                     imageUrl : buildIcon(data.weather![0]!.icon ?? ''),
