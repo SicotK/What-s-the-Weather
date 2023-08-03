@@ -1,4 +1,5 @@
 {
+<<<<<<< HEAD
   "version": "0.2.0",
   "configurations": [{
       "name": "Flutter",
@@ -7,3 +8,13 @@
       "args": ["-d", "web-server","--web-port", "51542"],
     }
 ]}
+=======
+    "version": "0.2.0",
+    "configurations": [{
+        "name":"Flutter",
+        "request": "launch",
+        "type": "dart",
+        "args": ["-d","web-server","--web-port","1991"],
+    }]
+}
+>>>>>>> fa8d729793c97fa58e0e24b318b830f8bbfd0435

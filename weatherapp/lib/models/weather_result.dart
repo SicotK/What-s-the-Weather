@@ -6,6 +6,7 @@ class weatherResults {
   int? visibility;
   Wind? wind;
   Clouds? clouds;
+  Humidity? droplets;
   int? dt;
   Sys? sys;
   int? timezone;
@@ -53,6 +54,8 @@ class weatherResults {
     name = json['name'];
     cod = json['cod'];
   }
+
+  get humidity => null;
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
@@ -134,7 +137,11 @@ class Weather {
 
 class Main {
   double? temp;
+<<<<<<< HEAD
   double? fahrenheit;
+=======
+  double? fahtemp;
+>>>>>>> fa8d729793c97fa58e0e24b318b830f8bbfd0435
   double? feelsLike;
   double? tempMin;
   double? tempMax;
@@ -145,7 +152,11 @@ class Main {
 
   Main(
       {this.temp,
+<<<<<<< HEAD
       this.fahrenheit,
+=======
+      this.fahtemp,
+>>>>>>> fa8d729793c97fa58e0e24b318b830f8bbfd0435
       this.feelsLike,
       this.tempMin,
       this.tempMax,
@@ -156,7 +167,11 @@ class Main {
 
   Main.fromJson(Map<String, dynamic> json) {
     temp = json['temp'];
+<<<<<<< HEAD
     fahrenheit = temp  !* 1.8 + 32 ;
+=======
+    fahtemp = temp !*1.8 + 32;
+>>>>>>> fa8d729793c97fa58e0e24b318b830f8bbfd0435
     feelsLike = json['feels_like'];
     tempMin = double.parse(json['temp_min'].toString());
     tempMax = double.parse(json['temp_max'].toString());
@@ -258,4 +273,20 @@ class Sys {
   Snow.fromJson(Map<String, dynamic> json) {
     d1h = json['d1h'];
   }
+
+  class Humidity {
+  int? all;
+
+  Clouds({this.all});
+
+  Clouds.fromJson(Map<String, dynamic> json) {
+    all = json['all'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['all'] = all;
+    return data;
+  }
+}
 }

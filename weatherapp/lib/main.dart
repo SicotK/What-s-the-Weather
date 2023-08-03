@@ -176,7 +176,11 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 WeatherTitleWidget(
                   context:context,
+<<<<<<< HEAD
                   title:'${data.main!.temp!.toStringAsFixed(2)}°C' '\n' '${data.main!.fahrenheit!.toStringAsFixed(2)}°F',
+=======
+                  title:'${data.main!.temp}°C' '\n'  '${data.main!.fahtemp!.toStringAsFixed(2)}°F',
+>>>>>>> fa8d729793c97fa58e0e24b318b830f8bbfd0435
                   titleFontSize: 60.0,
                   subTitle:'${data.weather![0]!.description}',
                   temps:'${data.main!.tempMin}°  ${data.main!.tempMax}°',
@@ -207,6 +211,11 @@ class _MyHomePageState extends State<MyHomePage> {
                       icon: Icons.speed ,
                       text: '${data.main!.pressure} Pa'
                     ), //pression
+                    InfoWidget(
+                      icon: FontAwesomeIcons.droplet,
+                      text:'${data.humidity!}'
+                    ),
+                    
                     SizedBox(width: MediaQuery.of(context).size.width/8,),
 
                   ],
@@ -274,7 +283,11 @@ class _MyHomePageState extends State<MyHomePage> {
                         return  ForeCastTileWidget(
                           temps:'${item.main!.tempMin}°  ${item.main!.tempMax}°',
                           imageUrl: buildIcon(item!.weather![0]!.icon?? '', isBigSize: false),
+<<<<<<< HEAD
                           temp: '${item.main!.temp!.toStringAsFixed(2)}°C' '\n' '\n' '${item.main!.fahrenheit!.toStringAsFixed(2)}°F',
+=======
+                          temp: '${item.main!.temp}°C ${item.main!.fahtemp!.toStringAsFixed(2)}°F', 
+>>>>>>> fa8d729793c97fa58e0e24b318b830f8bbfd0435
                           time: DateFormat('HH:mm').format(
                             DateTime.fromMillisecondsSinceEpoch(
                               (item.dt?? 0)*

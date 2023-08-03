@@ -109,8 +109,8 @@ class ListDays {
 class Main {
   double? temp;
   double? feelsLike;
-  double? tempMin;
-  double? tempMax;
+  int? tempMin;
+  int? tempMax;
   int? pressure;
   int? seaLevel;
   int? grndLevel;
