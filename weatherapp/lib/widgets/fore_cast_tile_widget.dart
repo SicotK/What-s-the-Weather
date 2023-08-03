@@ -1,13 +1,13 @@
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
 class ForeCastTileWidget extends StatelessWidget{
   String? temp;
   String? imageUrl;
   String? time;
+  String? temps;
 
-  ForeCastTileWidget({super.key, required this.temp, required this.time, required this.imageUrl});
+  ForeCastTileWidget({super.key, required this.temp, required this.time, required this.imageUrl, this.temps});
 
   @override
   Widget build(BuildContext context){
@@ -24,16 +24,20 @@ class ForeCastTileWidget extends StatelessWidget{
                   temp ?? '',
                   style: const TextStyle(color: Colors.white),
                 ),
-                CachedNetworkImage( 
+                CachedNetworkImage(
                   imageUrl : imageUrl?? '',
                   height: 50,
                   width: 50,
                   fit: BoxFit.fill,
                   progressIndicatorBuilder: (context, url, downloadProgress) => const CircularProgressIndicator(),
-                  errorWidget : (context, url, err) => const Icon(Icons.image, color: Colors.white,), 
+                  errorWidget : (context, url, err) => const Icon(Icons.image, color: Colors.white,),
                 ),
                 Text(
                   time ?? '',
+                  style: const TextStyle(color: Colors.white),
+                ),
+                Text(
+                  temps ?? '',
                   style: const TextStyle(color: Colors.white),
                 ),
               ]

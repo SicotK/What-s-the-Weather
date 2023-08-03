@@ -13,6 +13,7 @@ class weatherResults {
   String? name;
   int? cod;
   Snow? snow;
+  
 
   weatherResults(
       {this.coord,
@@ -44,7 +45,7 @@ class weatherResults {
     visibility = json['visibility'];
     wind = json['wind'] != null ? Wind.fromJson(json['wind']) : null;
     clouds =
-        json['clouds'] != null ? Clouds.fromJson(json['clouds']) : null;
+    json['clouds'] != null ? Clouds.fromJson(json['clouds']) : null;
     dt = json['dt'];
     sys = json['sys'] != null ? Sys.fromJson(json['sys']) : null;
     timezone = json['timezone'];
@@ -133,6 +134,7 @@ class Weather {
 
 class Main {
   double? temp;
+  double? fahrenheit;
   double? feelsLike;
   double? tempMin;
   double? tempMax;
@@ -143,6 +145,7 @@ class Main {
 
   Main(
       {this.temp,
+      this.fahrenheit,
       this.feelsLike,
       this.tempMin,
       this.tempMax,
@@ -153,6 +156,7 @@ class Main {
 
   Main.fromJson(Map<String, dynamic> json) {
     temp = json['temp'];
+    fahrenheit = temp  !* 1.8 + 32 ;
     feelsLike = json['feels_like'];
     tempMin = double.parse(json['temp_min'].toString());
     tempMax = double.parse(json['temp_max'].toString());

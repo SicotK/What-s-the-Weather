@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:location/location.dart';
 import 'package:weatherapp/const/const.dart';
 import 'package:weatherapp/models/forecast_result.dart';
+import 'package:weatherapp/models/weather_data_daily.dart';
 import 'package:weatherapp/models/weather_result.dart';
 import 'package:weatherapp/network/open_weather_map_client.dart';
 import 'package:weatherapp/state/state.dart';
@@ -16,6 +17,8 @@ import 'package:weatherapp/utils/utils.dart';
 import 'package:weatherapp/widgets/fore_cast_tile_widget.dart';
 import 'package:weatherapp/widgets/info_widget.dart';
 import 'package:weatherapp/widgets/weather_title_widget.dart';
+
+
 
 void main() {
   runApp(const MyApp());
@@ -120,6 +123,7 @@ class _MyHomePageState extends State<MyHomePage> {
     return Scaffold(
       body: SafeArea(
         child: Obx(() => Container(
+
           decoration: const BoxDecoration(
             gradient: LinearGradient(
               tileMode: TileMode.clamp,
@@ -172,9 +176,12 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 WeatherTitleWidget(
                   context:context,
-                  title:'${data.main!.temp}°C',
+                  title:'${data.main!.temp!.toStringAsFixed(2)}°C' '\n' '${data.main!.fahrenheit!.toStringAsFixed(2)}°F',
                   titleFontSize: 60.0,
-                  subTitle:'${data.weather![0]!.description}',),
+                  subTitle:'${data.weather![0]!.description}',
+                  temps:'${data.main!.tempMin}°  ${data.main!.tempMax}°',
+                  ),
+                  
                 const SizedBox(height: 30,),
                 Row(
                   mainAxisAlignment:  MainAxisAlignment.spaceBetween,
@@ -182,26 +189,75 @@ class _MyHomePageState extends State<MyHomePage> {
                     SizedBox(width: MediaQuery.of(context).size.width/8,),
                     InfoWidget(
                       icon: FontAwesomeIcons.wind,
-                      text:'${data.wind!.speed}'
-                    ),
+                      text:'${data.wind!.speed}km'"/"'h'
+                    ), //vent
                     InfoWidget(
                       icon: FontAwesomeIcons.cloud,
                       text:'${data.clouds!.all}'
-                    ),
+                    ), //nuage
                     InfoWidget(
                       icon: FontAwesomeIcons.snowflake,
                       text: data.snow != null ? '${data.snow!.d1h}' : '0',
-                    ),
+                    ),//neige
+                    InfoWidget(
+                      icon: FontAwesomeIcons.droplet,
+                      text: '${data.main!.humidity}%',
+                    ), //humidite
+                    InfoWidget(
+                      icon: Icons.speed ,
+                      text: '${data.main!.pressure} Pa'
+                    ), //pression
                     SizedBox(width: MediaQuery.of(context).size.width/8,),
 
                   ],
                 ),
                 const SizedBox(height: 30,),
-                Expanded(child: FutureBuilder(
+                Expanded(child:
+                FutureBuilder(
+                  future: OpenWeatherMapClient().getForecastDays(controller.locationData.value),
+                  builder: (context, snapshot){
+
+                    if(snapshot.connectionState ==
+                        ConnectionState.waiting){
+                          return const Center(child: CircularProgressIndicator(color: Colors.white),);}
+                    else if(snapshot.hasError){
+                      return Center(child: Text(snapshot.error.toString(), style: const TextStyle(color: Colors.white),),);}
+                    else if(!snapshot.hasData){
+                      return const Center(child: Text('No Data', style: TextStyle(color: Colors.white),),);}
+                    else{
+                      var data = snapshot.data as ForecastDays;
+                    return ListView.builder(
+                      itemCount: 5,
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder: (context, index){
+                        var item = data.list![index];
+                        var days = ['Lun', 'Mar','Mer','Jeu','Ven'];
+                        return  ForeCastTileWidget(
+                          temps:'${item.main!.temp}',
+                          imageUrl: buildIcon(item.weather![0].icon?? '', isBigSize: false),
+                          temp: days[index],
+                          time: DateFormat('HH:mm').format(
+                            DateTime.fromMillisecondsSinceEpoch(
+                              (0)*
+                              1000)
+                          ),
+                        );
+                      },
+                    );
+                  }
+                  },
+                ),
+                
+
+
+              ),
+              const SizedBox(height: 30,),
+                Expanded(child:
+                FutureBuilder(
                   future: OpenWeatherMapClient().getForecast(controller.locationData.value),
                   builder: (context, snapshot){
 
-                    if(snapshot.connectionState == 
+                    if(snapshot.connectionState ==
                         ConnectionState.waiting){
                           return const Center(child: CircularProgressIndicator(color: Colors.white),);}
                     else if(snapshot.hasError){
@@ -216,17 +272,25 @@ class _MyHomePageState extends State<MyHomePage> {
                       itemBuilder: (context, index){
                         var item = data.list![index];
                         return  ForeCastTileWidget(
+                          temps:'${item.main!.tempMin}°  ${item.main!.tempMax}°',
                           imageUrl: buildIcon(item!.weather![0]!.icon?? '', isBigSize: false),
-                          temp: '${item.main!.temp}°C', 
+                          temp: '${item.main!.temp!.toStringAsFixed(2)}°C' '\n' '\n' '${item.main!.fahrenheit!.toStringAsFixed(2)}°F',
                           time: DateFormat('HH:mm').format(
                             DateTime.fromMillisecondsSinceEpoch(
                               (item.dt?? 0)*
-                              1000)));
+                              1000)
+                          ),
+                        );
                       },
                     );
                   }
                   },
-                ))
+                ),
+                
+
+
+              )
+
               ]
             );
           }
