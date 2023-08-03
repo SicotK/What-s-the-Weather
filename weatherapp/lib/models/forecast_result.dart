@@ -45,6 +45,8 @@ class ListResult{
     }
   }
 
+  get dtTxt => null;
+
   Map<String, dynamic> toJson(){
     var data = <String, dynamic>{};
 

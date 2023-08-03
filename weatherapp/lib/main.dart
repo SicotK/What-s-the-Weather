@@ -59,6 +59,39 @@ class MyHomePage extends StatefulWidget {
   State<MyHomePage> createState() => _MyHomePageState();
 }
 
+class ForecastTile extends StatelessWidget {
+  final String imageUrl;
+  final String temp;
+  final String time;
+
+  const ForecastTile({super.key,required this.imageUrl, required this.temp, required this.time});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: Column(
+        children: [
+          Image.network(
+            imageUrl,
+            height: 50,
+            width: 50,
+          ),
+          Text(
+            temp,
+            style: const TextStyle(color: Colors.white),
+          ),
+          Text(
+            time,
+            style: const TextStyle(color: Colors.white),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+
 class _MyHomePageState extends State<MyHomePage> {
   final controller = Get.put(MyStateController());
   var location = Location();
@@ -208,6 +241,7 @@ class _MyHomePageState extends State<MyHomePage> {
       },
       child: const Icon(Icons.refresh),
     ),
+    
   );
 }
 
