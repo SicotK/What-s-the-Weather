@@ -100,7 +100,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   @override
   void initState(){
-    //TODO inplement initState
+
     super.initState();
 
     WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((_) async{
