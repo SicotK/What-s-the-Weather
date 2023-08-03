@@ -1,9 +1,11 @@
 
-
+import 'package:flutter/material.dart';
 import 'package:weatherapp/models/weather_data_daily.dart';
 
 class ListData{
   List<ListDays>? list;
+
+  
 
   ListData({this.list});
 

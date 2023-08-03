@@ -12,12 +12,15 @@ class weatherResults {
   int? id;
   String? name;
   int? cod;
+  Snow? snow;
+  
 
   weatherResults(
       {this.coord,
       this.weather,
       this.base,
       this.main,
+      this.snow,
       this.visibility,
       this.wind,
       this.clouds,
@@ -38,10 +41,11 @@ class weatherResults {
     }
     base = json['base'];
     main = json['main'] != null ? Main.fromJson(json['main']) : null;
+    snow = json['snow'] != null ? Snow.fromJson(json['snow']) : null;
     visibility = json['visibility'];
     wind = json['wind'] != null ? Wind.fromJson(json['wind']) : null;
     clouds =
-        json['clouds'] != null ? Clouds.fromJson(json['clouds']) : null;
+    json['clouds'] != null ? Clouds.fromJson(json['clouds']) : null;
     dt = json['dt'];
     sys = json['sys'] != null ? Sys.fromJson(json['sys']) : null;
     timezone = json['timezone'];
@@ -68,6 +72,9 @@ class weatherResults {
     }
     if (clouds != null) {
       data['clouds'] = clouds!.toJson();
+    }
+    if (snow != null) {
+      data['snow'] = snow!.toJson();
     }
     data['dt'] = dt;
     if (sys != null) {
@@ -127,6 +134,7 @@ class Weather {
 
 class Main {
   double? temp;
+  double? fahrenheit;
   double? feelsLike;
   double? tempMin;
   double? tempMax;
@@ -137,6 +145,7 @@ class Main {
 
   Main(
       {this.temp,
+      this.fahrenheit,
       this.feelsLike,
       this.tempMin,
       this.tempMax,
@@ -147,6 +156,7 @@ class Main {
 
   Main.fromJson(Map<String, dynamic> json) {
     temp = json['temp'];
+    fahrenheit = temp  !* 1.8 + 32 ;
     feelsLike = json['feels_like'];
     tempMin = double.parse(json['temp_min'].toString());
     tempMax = double.parse(json['temp_max'].toString());
@@ -233,5 +243,19 @@ class Sys {
     data['sunrise'] = sunrise;
     data['sunset'] = sunset;
     return data;
+  }
+}
+
+  class Snow{
+    double? d1h;
+
+    Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['d1h'] = d1h;
+    return data;
+  }
+
+  Snow.fromJson(Map<String, dynamic> json) {
+    d1h = json['d1h'];
   }
 }

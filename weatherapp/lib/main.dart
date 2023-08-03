@@ -172,7 +172,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
                 WeatherTitleWidget(
                   context:context,
-                  title:'${data.main!.temp}°C',
+                  title:'${data.main!.temp}°C' '\n'  '${data.main!.fahtemp!.toStringAsFixed(2)}°F',
                   titleFontSize: 60.0,
                   subTitle:'${data.weather![0]!.description}',),
                 const SizedBox(height: 30,),
@@ -192,6 +192,11 @@ class _MyHomePageState extends State<MyHomePage> {
                       icon: FontAwesomeIcons.snowflake,
                       text: data.snow != null ? '${data.snow!.d1h}' : '0',
                     ),
+                    InfoWidget(
+                      icon: FontAwesomeIcons.droplet,
+                      text:'${data.humidity!}'
+                    ),
+                    
                     SizedBox(width: MediaQuery.of(context).size.width/8,),
 
                   ],
@@ -217,7 +222,7 @@ class _MyHomePageState extends State<MyHomePage> {
                         var item = data.list![index];
                         return  ForeCastTileWidget(
                           imageUrl: buildIcon(item!.weather![0]!.icon?? '', isBigSize: false),
-                          temp: '${item.main!.temp}°C', 
+                          temp: '${item.main!.temp}°C ${item.main!.fahtemp!.toStringAsFixed(2)}°F', 
                           time: DateFormat('HH:mm').format(
                             DateTime.fromMillisecondsSinceEpoch(
                               (item.dt?? 0)*
